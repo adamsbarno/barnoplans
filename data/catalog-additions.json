@@ -40,7 +40,7 @@
     "description": "A comfortable three-bedroom bungalow designed for practical family living"
   },
   {
-    "id": 11,
+    "id": 13,
     "createdAt": "2026-12-03",
     "name": "3 Bedroom Bungalow Home",
     "category": "3 Bedroom",
@@ -60,7 +60,7 @@
     "description": "A comfortable three-bedroom bungalow designed for practical family living"
   },
   {
-    "id": 11,
+    "id": 14,
     "createdAt": "2026-12-03",
     "name": "3 Bedroom Bungalow (spacious)",
     "category": "3 Bedroom",
@@ -80,7 +80,7 @@
     "description": "A comfortable spacious three-bedroom bungalow designed for practical family living"
   },
   {
-    "id": 11,
+    "id": 15,
     "createdAt": "2026-12-03",
     "name": "3 Bedroom Bungalow (spacious)",
     "category": "3 Bedroom",
@@ -100,7 +100,7 @@
     "description": "A three-bedroom house with practical living spaces, two bathrooms, and a balanced family-friendly layout"
   },
   {
-    "id": 11,
+    "id": 16,
     "createdAt": "2026-12-03",
     "name": "3 Bedroom Bungalow (spacious home)",
     "category": "3 Bedroom",
