@@ -38,5 +38,85 @@
     },
     "pdf": "pdfs/3-bedroom-3-bedroom-bungalow-home-design-pdf-b601688b.pdf",
     "description": "A comfortable three-bedroom bungalow designed for practical family living"
+  },
+  {
+    "id": 11,
+    "createdAt": "2026-12-03",
+    "name": "3 Bedroom Bungalow Home",
+    "category": "3 Bedroom",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floors": 1,
+    "garage": 0,
+    "price": 3999,
+    "image": "images/3-bedroom-3-bedroom-bungalow-home-mainImage-e47cedcd.png",
+    "images": {
+      "main": "images/3-bedroom-3-bedroom-bungalow-home-mainImage-e47cedcd.png",
+      "exterior": "images/3-bedroom-3-bedroom-bungalow-home-exteriorImage-9bd8c6ac.png",
+      "floor": "images/3-bedroom-3-bedroom-bungalow-home-floorImage-9217a023.png",
+      "elevation": null
+    },
+    "pdf": "pdfs/3-bedroom-3-bedroom-bungalow-home-pdf-e3e6b3ce.pdf",
+    "description": "A comfortable three-bedroom bungalow designed for practical family living"
+  },
+  {
+    "id": 11,
+    "createdAt": "2026-12-03",
+    "name": "3 Bedroom Bungalow (spacious)",
+    "category": "3 Bedroom",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floors": 1,
+    "garage": 0,
+    "price": 3997,
+    "image": "images/3-bedroom-3-bedroom-bungalow-spacious-mainImage-fa843520.png",
+    "images": {
+      "main": "images/3-bedroom-3-bedroom-bungalow-spacious-mainImage-fa843520.png",
+      "exterior": "images/3-bedroom-3-bedroom-bungalow-spacious-exteriorImage-9029a434.png",
+      "floor": "images/3-bedroom-3-bedroom-bungalow-spacious-floorImage-11c1a030.png",
+      "elevation": null
+    },
+    "pdf": "pdfs/3-bedroom-3-bedroom-bungalow-spacious-pdf-fe3b302d.pdf",
+    "description": "A comfortable spacious three-bedroom bungalow designed for practical family living"
+  },
+  {
+    "id": 11,
+    "createdAt": "2026-12-03",
+    "name": "3 Bedroom Bungalow (spacious)",
+    "category": "3 Bedroom",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floors": 1,
+    "garage": 0,
+    "price": 3999,
+    "image": "images/3-bedroom-3-bedroom-bungalow-spacious-mainImage-3d0230f3.png",
+    "images": {
+      "main": "images/3-bedroom-3-bedroom-bungalow-spacious-mainImage-3d0230f3.png",
+      "exterior": "images/3-bedroom-3-bedroom-bungalow-spacious-exteriorImage-3c102fdc.png",
+      "floor": "images/3-bedroom-3-bedroom-bungalow-spacious-floorImage-34166662.png",
+      "elevation": null
+    },
+    "pdf": "pdfs/3-bedroom-3-bedroom-bungalow-spacious-pdf-9d3cb841.pdf",
+    "description": "A three-bedroom house with practical living spaces, two bathrooms, and a balanced family-friendly layout"
+  },
+  {
+    "id": 11,
+    "createdAt": "2026-12-03",
+    "name": "3 Bedroom Bungalow (spacious home)",
+    "category": "3 Bedroom",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floors": 1,
+    "garage": 0,
+    "price": 3500,
+    "image": "images/3-bedroom-3-bedroom-bungalow-spacious-home-mainImage-d3873152.png",
+    "images": {
+      "main": "images/3-bedroom-3-bedroom-bungalow-spacious-home-mainImage-d3873152.png",
+      "exterior": "images/3-bedroom-3-bedroom-bungalow-spacious-home-exteriorImage-fc40f44c.png",
+      "floor": "images/3-bedroom-3-bedroom-bungalow-spacious-home-floorImage-dee8e5ab.png",
+      "elevation": null
+    },
+    "pdf": "pdfs/3-bedroom-3-bedroom-bungalow-spacious-home-pdf-d3ec0109.pdf",
+    "description": "A perfect 3 bedroom family home"
   }
 ]
