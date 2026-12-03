@@ -88,8 +88,9 @@ async function syncFileToGitHub(repoPath, content, isBinary = false) {
     const token = process.env.GITHUB_TOKEN;
     const repo = process.env.GITHUB_REPO;
     if (!token || !repo) {
-        console.error(`GitHub sync is not configured for ${repoPath}`);
-        return false;
+        const msg = `GitHub is not configured. Set GITHUB_TOKEN and GITHUB_REPO environment variables. File ${repoPath} was not persisted.`;
+        console.error(msg);
+        throw new Error(msg);
     }
     const branch = process.env.GITHUB_BRANCH || 'main';
     const apiUrl = `https://api.github.com/repos/${repo}/contents/${repoPath}`;
@@ -101,8 +102,9 @@ async function syncFileToGitHub(repoPath, content, isBinary = false) {
     try {
         const existing = await fetch(`${apiUrl}?ref=${branch}`, { headers });
         if (!existing.ok && existing.status !== 404) {
-            console.error(`GitHub read failed for ${repoPath}:`, existing.status, await existing.text());
-            return false;
+            const msg = `GitHub API error reading ${repoPath}: ${existing.status}`;
+            console.error(msg);
+            throw new Error(msg);
         }
         const existingData = existing.ok ? await existing.json() : null;
         
@@ -121,13 +123,16 @@ async function syncFileToGitHub(repoPath, content, isBinary = false) {
             })
         });
         if (!response.ok) {
-            console.error(`GitHub sync failed for ${repoPath}:`, response.status, await response.text());
-            return false;
+            const errorText = await response.text();
+            const msg = `GitHub API error uploading ${repoPath}: ${response.status} - ${errorText}`;
+            console.error(msg);
+            throw new Error(msg);
         }
+        console.log(`✓ Synced ${repoPath} to GitHub`);
         return true;
     } catch (error) {
         console.error(`GitHub sync error for ${repoPath}:`, error.message);
-        return false;
+        throw error;
     }
 }
 
@@ -661,4 +666,10 @@ app.get('/api/download/:planId/:downloadToken', (request, response) => {
 
 app.listen(process.env.PORT || 3000, () => {
     console.log(`Barno Plans server running on port ${process.env.PORT || 3000}`);
+    if (process.env.GITHUB_TOKEN && process.env.GITHUB_REPO) {
+        console.log(`✓ GitHub persistence enabled: ${process.env.GITHUB_REPO}`);
+    } else {
+        console.warn(`⚠ GitHub persistence NOT configured. Uploaded images will be lost on restart.`);
+        console.warn(`  Set GITHUB_TOKEN and GITHUB_REPO environment variables to enable persistence.`);
+    }
 });

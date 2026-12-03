@@ -1,5 +1,25 @@
 # Admin Panel Guide - Plan Management
 
+## ⚠️ IMPORTANT: GitHub Setup Required for Image Uploads
+
+**Before adding new plans with images, you MUST set up GitHub persistence.**
+
+Without GitHub configured:
+- ❌ Uploaded images are lost when server restarts
+- ❌ Plans will show in admin but images won't load on website
+- ❌ After redeploy, images disappear completely
+
+**Setup takes 5 minutes:**
+👉 See [GITHUB_SETUP_GUIDE.md](./GITHUB_SETUP_GUIDE.md)
+
+**Quick check:** At server startup, you should see one of these:
+- ✅ `✓ GitHub persistence enabled: your-username/barnoplans`
+- ❌ `⚠ GitHub persistence NOT configured. Uploaded images will be lost on restart.`
+
+If you see the warning, follow the GitHub setup guide before uploading plans.
+
+---
+
 ## How to Access the Admin Panel
 
 1. Go to `/admin.html` on your Barno Plans website
