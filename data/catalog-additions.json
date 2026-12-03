@@ -38,5 +38,25 @@
     },
     "pdf": "pdfs/3-bedroom-3-bedroom-bungalow-home-design-pdf-b601688b.pdf",
     "description": "A comfortable three-bedroom bungalow designed for practical family living"
+  },
+  {
+    "id": 11,
+    "createdAt": "2026-12-03",
+    "name": "3 Bedroom Bungalow Home",
+    "category": "3 Bedroom",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floors": 1,
+    "garage": 0,
+    "price": 3999,
+    "image": "images/3-bedroom-3-bedroom-bungalow-home-mainImage-e47cedcd.png",
+    "images": {
+      "main": "images/3-bedroom-3-bedroom-bungalow-home-mainImage-e47cedcd.png",
+      "exterior": "images/3-bedroom-3-bedroom-bungalow-home-exteriorImage-9bd8c6ac.png",
+      "floor": "images/3-bedroom-3-bedroom-bungalow-home-floorImage-9217a023.png",
+      "elevation": null
+    },
+    "pdf": "pdfs/3-bedroom-3-bedroom-bungalow-home-pdf-e3e6b3ce.pdf",
+    "description": "A comfortable three-bedroom bungalow designed for practical family living"
   }
 ]
