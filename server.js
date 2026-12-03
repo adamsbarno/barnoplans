@@ -84,7 +84,7 @@ function saveContactSubmissions() {
     syncFileToGitHub('data/contact-submissions.json', JSON.stringify(contactSubmissions, null, 2));
 }
 
-async function syncFileToGitHub(repoPath, content) {
+async function syncFileToGitHub(repoPath, content, isBinary = false) {
     const token = process.env.GITHUB_TOKEN;
     const repo = process.env.GITHUB_REPO;
     if (!token || !repo) {
@@ -105,12 +105,17 @@ async function syncFileToGitHub(repoPath, content) {
             return false;
         }
         const existingData = existing.ok ? await existing.json() : null;
+        
+        // For binary files (images, PDFs), content is already base64
+        // For text files, convert to base64
+        const base64Content = isBinary ? content : Buffer.from(content, 'utf8').toString('base64');
+        
         const response = await fetch(apiUrl, {
             method: 'PUT',
             headers,
             body: JSON.stringify({
-                message: `Update ${repoPath} from admin dashboard`,
-                content: Buffer.from(content, 'utf8').toString('base64'),
+                message: `Add ${repoPath} from admin dashboard`,
+                content: base64Content,
                 sha: existingData?.sha,
                 branch
             })
@@ -311,7 +316,7 @@ app.post('/api/admin/plans', requireAdmin, upload.fields([
     { name: 'exteriorImage', maxCount: 1 },
     { name: 'floorImage', maxCount: 1 },
     { name: 'pdf', maxCount: 1 }
-]), (request, response) => {
+]), async (request, response) => {
     const body = request.body || {};
     const name = String(body.name || '').trim();
     const price = Number(body.price);
@@ -328,34 +333,46 @@ app.post('/api/admin/plans', requireAdmin, upload.fields([
 
     const planId = Math.max(...getCatalogPlans().map(plan => Number(plan.id)), 0) + 1;
     const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-    const saveFile = (field, folder, extension) => {
+    const saveFile = async (field, folder, extension) => {
         const filename = `${bedrooms}-bedroom-${slug}-${field}-${crypto.randomUUID().slice(0, 8)}${extension}`;
-        fs.writeFileSync(path.join(__dirname, folder, filename), files[field][0].buffer);
+        const filepath = path.join(__dirname, folder, filename);
+        fs.writeFileSync(filepath, files[field][0].buffer);
+        
+        // Also commit to GitHub for persistence on Render
+        const repoPath = `${folder}/${filename}`;
+        const base64Content = Buffer.from(files[field][0].buffer).toString('base64');
+        await syncFileToGitHub(repoPath, base64Content, true);
+        
         return `${folder}/${filename}`;
     };
-    const mainImage = saveFile('mainImage', 'images', path.extname(files.mainImage[0].originalname) || '.jpg');
-    const exteriorImage = saveFile('exteriorImage', 'images', path.extname(files.exteriorImage[0].originalname) || '.jpg');
-    const floorImage = saveFile('floorImage', 'images', path.extname(files.floorImage[0].originalname) || '.jpg');
-    const pdf = saveFile('pdf', 'pdfs', '.pdf');
-    const plan = {
-        id: planId,
-        createdAt: new Date().toISOString().slice(0, 10),
-        name,
-        category: String(body.category || `${bedrooms} Bedroom`).trim(),
-        bedrooms,
-        bathrooms: Number(body.bathrooms || 0),
-        floors: Number(body.floors || 1),
-        garage: Number(body.garage || 0),
-        price,
-        image: mainImage,
-        images: { main: mainImage, exterior: exteriorImage, floor: floorImage, elevation: null },
-        pdf,
-        description: String(body.description || '').trim()
-    };
-    catalogAdditions.push(plan);
-    saveCatalogAdditions();
-    plans.set(plan.id, { name: plan.name, price: plan.price, pdf: path.basename(plan.pdf) });
-    return response.status(201).json(plan);
+    
+    try {
+        const mainImage = await saveFile('mainImage', 'images', path.extname(files.mainImage[0].originalname) || '.jpg');
+        const exteriorImage = await saveFile('exteriorImage', 'images', path.extname(files.exteriorImage[0].originalname) || '.jpg');
+        const floorImage = await saveFile('floorImage', 'images', path.extname(files.floorImage[0].originalname) || '.jpg');
+        const pdf = await saveFile('pdf', 'pdfs', '.pdf');
+        const plan = {
+            id: planId,
+            createdAt: new Date().toISOString().slice(0, 10),
+            name,
+            category: String(body.category || `${bedrooms} Bedroom`).trim(),
+            bedrooms,
+            bathrooms: Number(body.bathrooms || 0),
+            floors: Number(body.floors || 1),
+            garage: Number(body.garage || 0),
+            price,
+            image: mainImage,
+            images: { main: mainImage, exterior: exteriorImage, floor: floorImage, elevation: null },
+            pdf,
+            description: String(body.description || '').trim()
+        };
+        catalogAdditions.push(plan);
+        saveCatalogAdditions();
+        plans.set(plan.id, { name: plan.name, price: plan.price, pdf: path.basename(plan.pdf) });
+        return response.status(201).json(plan);
+    } catch (error) {
+        return response.status(502).json({ error: `Failed to save plan files: ${error.message}. Make sure your GitHub token is configured.` });
+    }
 });
 
 function normalizeInternationalPhoneNumber(phoneNumber) {
