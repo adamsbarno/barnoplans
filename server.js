@@ -40,6 +40,7 @@ function getCatalogPlans() {
     const featuredPlanIds = new Map([[6, 0], [7, 1]]);
     return [...housePlans, ...catalogAdditions]
         .map(plan => ({ ...plan, ...(catalogOverrides[String(plan.id)] || {}) }))
+        .filter(plan => !plan.deleted)
         .sort((first, second) => {
             const firstPosition = featuredPlanIds.get(first.id);
             const secondPosition = featuredPlanIds.get(second.id);
@@ -236,6 +237,73 @@ app.patch('/api/admin/plans/:id', requireAdmin, async (request, response) => {
     const updatedPlan = { ...plan, ...catalogOverrides[String(planId)] };
     plans.set(planId, { name: updatedPlan.name, price: updatedPlan.price, pdf: path.basename(updatedPlan.pdf) });
     return response.json(updatedPlan);
+});
+
+app.put('/api/admin/plans/:id', requireAdmin, async (request, response) => {
+    const planId = Number(request.params.id);
+    const plan = getCatalogPlans().find(item => item.id === planId);
+    if (!plan) return response.status(404).json({ error: 'Plan not found' });
+
+    const body = request.body || {};
+    const name = String(body.name || '').trim();
+    const price = Number(body.price);
+    const bedrooms = Number(body.bedrooms);
+
+    if (!name || !Number.isFinite(price) || price < 0 || !Number.isInteger(bedrooms) || bedrooms < 1) {
+        return response.status(400).json({ error: 'Name, bedrooms, and a valid price are required' });
+    }
+
+    const category = String(body.category || `${bedrooms} Bedroom`).trim();
+    const bathrooms = Number(body.bathrooms || 0);
+    const floors = Number(body.floors || 1);
+    const garage = Number(body.garage || 0);
+    const description = String(body.description || '').trim();
+
+    const overrideKey = String(planId);
+    const previousOverride = catalogOverrides[overrideKey];
+    catalogOverrides[overrideKey] = {
+        ...(previousOverride || {}),
+        name,
+        category,
+        price,
+        bedrooms,
+        bathrooms,
+        floors,
+        garage,
+        description
+    };
+
+    try {
+        await saveCatalogOverrides();
+    } catch (error) {
+        if (previousOverride) catalogOverrides[overrideKey] = previousOverride;
+        else delete catalogOverrides[overrideKey];
+        return response.status(502).json({ error: 'Changes were not saved permanently. Check the Render GitHub token and repository settings, then try again.' });
+    }
+
+    const updatedPlan = { ...plan, ...catalogOverrides[overrideKey] };
+    plans.set(planId, { name: updatedPlan.name, price: updatedPlan.price, pdf: path.basename(updatedPlan.pdf) });
+    return response.json(updatedPlan);
+});
+
+app.delete('/api/admin/plans/:id', requireAdmin, async (request, response) => {
+    const planId = Number(request.params.id);
+    const plan = getCatalogPlans().find(item => item.id === planId);
+    if (!plan) return response.status(404).json({ error: 'Plan not found' });
+
+    const overrideKey = String(planId);
+    catalogOverrides[overrideKey] = { ...(catalogOverrides[overrideKey] || {}), deleted: true };
+
+    try {
+        await saveCatalogOverrides();
+    } catch (error) {
+        const override = catalogOverrides[overrideKey];
+        if (override) delete override.deleted;
+        return response.status(502).json({ error: 'Plan was not deleted permanently. Check the Render GitHub token and repository settings, then try again.' });
+    }
+
+    plans.delete(planId);
+    return response.json({ success: true, message: `${plan.name} has been deleted.` });
 });
 
 app.post('/api/admin/plans', requireAdmin, upload.fields([

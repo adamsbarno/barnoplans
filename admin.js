@@ -27,8 +27,8 @@ function showDashboard(summary) {
         <div><strong>${summary.contacts}</strong><span>Enquiries</span></div>
     `;
     document.getElementById('admin-plans').innerHTML = `
-        <thead><tr><th>Plan</th><th>Category</th><th>Price</th><th>Action</th><th>PDF</th></tr></thead>
-        <tbody>${summary.plans.map(plan => `<tr><td>${escapeHtml(plan.name)}</td><td>${escapeHtml(plan.category)}</td><td><input class="admin-price-input" data-plan-id="${escapeHtml(plan.id)}" type="number" min="0" step="1" value="${escapeHtml(plan.price)}"></td><td><button class="admin-save-price" data-plan-id="${escapeHtml(plan.id)}" type="button">Save</button><span class="admin-price-message" data-plan-id="${escapeHtml(plan.id)}" role="status"></span></td><td>${escapeHtml(plan.pdf)}</td></tr>`).join('')}</tbody>
+        <thead><tr><th>Plan</th><th>Category</th><th>Price</th><th>Action</th><th>PDF</th><th>Edit/Delete</th></tr></thead>
+        <tbody>${summary.plans.map(plan => `<tr><td>${escapeHtml(plan.name)}</td><td>${escapeHtml(plan.category)}</td><td><input class="admin-price-input" data-plan-id="${escapeHtml(plan.id)}" type="number" min="0" step="1" value="${escapeHtml(plan.price)}"></td><td><button class="admin-save-price" data-plan-id="${escapeHtml(plan.id)}" type="button">Save</button><span class="admin-price-message" data-plan-id="${escapeHtml(plan.id)}" role="status"></span></td><td>${escapeHtml(plan.pdf)}</td><td><button class="admin-edit-plan" data-plan-id="${escapeHtml(plan.id)}" type="button">Edit</button> <button class="admin-delete-plan" data-plan-id="${escapeHtml(plan.id)}" type="button">Delete</button></td></tr>`).join('')}</tbody>
     `;
     document.querySelectorAll('.admin-save-price').forEach(button => {
         button.addEventListener('click', async () => {
@@ -123,5 +123,106 @@ addPlanForm.addEventListener('submit', async event => {
     addPlanMessage.textContent = `${result.name} added successfully.`;
     await loadSummary();
 });
+
+// Edit and Delete Plan Handlers
+const editPlanModal = document.getElementById('edit-plan-modal');
+const editPlanForm = document.getElementById('edit-plan-form');
+const editPlanMessage = document.getElementById('edit-plan-message');
+const editPlanClose = document.getElementById('edit-plan-close');
+let currentPlans = [];
+
+function openEditPlanModal(planId) {
+    const plan = currentPlans.find(p => p.id === Number(planId));
+    if (!plan) return;
+    
+    document.getElementById('edit-plan-id').value = plan.id;
+    document.getElementById('edit-plan-name').value = plan.name;
+    document.getElementById('edit-plan-category').value = plan.category;
+    document.getElementById('edit-plan-bedrooms').value = plan.bedrooms;
+    document.getElementById('edit-plan-bathrooms').value = plan.bathrooms;
+    document.getElementById('edit-plan-floors').value = plan.floors;
+    document.getElementById('edit-plan-garage').value = plan.garage || 0;
+    document.getElementById('edit-plan-price').value = plan.price;
+    document.getElementById('edit-plan-description').value = plan.description || '';
+    
+    editPlanMessage.textContent = '';
+    editPlanForm.reset();
+    editPlanForm.id = `edit-form-${plan.id}`;
+    editPlanModal.style.display = 'block';
+    editPlanModal.setAttribute('aria-hidden', 'false');
+}
+
+function closeEditPlanModal() {
+    editPlanModal.style.display = 'none';
+    editPlanModal.setAttribute('aria-hidden', 'true');
+}
+
+editPlanClose.addEventListener('click', closeEditPlanModal);
+editPlanModal.addEventListener('click', event => {
+    if (event.target === editPlanModal) closeEditPlanModal();
+});
+
+editPlanForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    editPlanMessage.textContent = '';
+    const planId = document.getElementById('edit-plan-id').value;
+    const data = Object.fromEntries(new FormData(editPlanForm));
+    
+    try {
+        const response = await fetch(`/api/admin/plans/${planId}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Could not update plan.');
+        editPlanMessage.textContent = 'Plan updated successfully.';
+        await loadSummary();
+        closeEditPlanModal();
+    } catch (error) {
+        editPlanMessage.textContent = error.message;
+    }
+});
+
+document.addEventListener('click', event => {
+    if (event.target.classList.contains('admin-edit-plan')) {
+        openEditPlanModal(event.target.dataset.planId);
+    }
+    
+    if (event.target.classList.contains('admin-delete-plan')) {
+        const planId = event.target.dataset.planId;
+        const plan = currentPlans.find(p => p.id === Number(planId));
+        if (!plan) return;
+        
+        if (confirm(`Are you sure you want to delete "${plan.name}"? This action cannot be undone.`)) {
+            event.target.disabled = true;
+            event.target.textContent = 'Deleting...';
+            
+            fetch(`/api/admin/plans/${planId}`, { method: 'DELETE' })
+                .then(response => response.json())
+                .then(result => {
+                    if (!result.error) {
+                        alert(`${plan.name} has been deleted.`);
+                        loadSummary();
+                    } else {
+                        alert(`Error: ${result.error}`);
+                        event.target.disabled = false;
+                        event.target.textContent = 'Delete';
+                    }
+                })
+                .catch(error => {
+                    alert(`Error: ${error.message}`);
+                    event.target.disabled = false;
+                    event.target.textContent = 'Delete';
+                });
+        }
+    }
+});
+
+const originalShowDashboard = window.showDashboard || showDashboard;
+window.showDashboard = function(summary) {
+    currentPlans = summary.plans;
+    return originalShowDashboard.call(this, summary);
+};
 
 loadSummary().catch(() => {});

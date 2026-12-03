@@ -64,6 +64,33 @@
             </details>
             <h2>Plans</h2>
             <div class="admin-table-wrap"><table class="admin-table" id="admin-plans"></table></div>
+
+            <!-- Edit Plan Modal -->
+            <div id="edit-plan-modal" class="modal" aria-hidden="true" style="display: none;">
+                <section class="modal-content" role="dialog" aria-modal="true" aria-labelledby="edit-plan-title">
+                    <button class="close-modal" id="edit-plan-close" type="button" aria-label="Close edit plan dialog">&times;</button>
+                    <h2 id="edit-plan-title">Edit plan</h2>
+                    <form id="edit-plan-form">
+                        <input id="edit-plan-id" type="hidden">
+                        <label for="edit-plan-name">Plan name</label>
+                        <input id="edit-plan-name" name="name" required>
+                        <label for="edit-plan-category">Category</label>
+                        <input id="edit-plan-category" name="category">
+                        <div class="admin-form-grid">
+                            <div><label for="edit-plan-bedrooms">Bedrooms</label><input id="edit-plan-bedrooms" name="bedrooms" type="number" min="1" required></div>
+                            <div><label for="edit-plan-bathrooms">Bathrooms</label><input id="edit-plan-bathrooms" name="bathrooms" type="number" min="0"></div>
+                            <div><label for="edit-plan-floors">Floors</label><input id="edit-plan-floors" name="floors" type="number" min="1" value="1"></div>
+                            <div><label for="edit-plan-garage">Garage</label><input id="edit-plan-garage" name="garage" type="number" min="0" value="0"></div>
+                        </div>
+                        <label for="edit-plan-price">Price (KSh)</label>
+                        <input id="edit-plan-price" name="price" type="number" min="0" required>
+                        <label for="edit-plan-description">Description</label>
+                        <textarea id="edit-plan-description" name="description" rows="3"></textarea>
+                        <button class="button" type="submit">Save changes</button>
+                        <p class="admin-message" id="edit-plan-message" role="status"></p>
+                    </form>
+                </section>
+            </div>
             <h2>Orders</h2>
             <div class="admin-table-wrap"><table class="admin-table" id="admin-orders"></table></div>
         </section>
