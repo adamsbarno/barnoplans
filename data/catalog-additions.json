@@ -9,11 +9,11 @@
     "floors": 1,
     "garage": 0,
     "price": 3999,
-    "image": "images/3-bedroom-3-bedroom-bungalow-home-mainImage-537359ce.png",
+    "image": "https://raw.githubusercontent.com/adamsbarno/barnoplans/main/images/3-bedroom-3-bedroom-bungalow-home-mainImage-537359ce.png",
     "images": {
-      "main": "images/3-bedroom-3-bedroom-bungalow-home-mainImage-537359ce.png",
-      "exterior": "images/3-bedroom-3-bedroom-bungalow-home-exteriorImage-93f22e01.png",
-      "floor": "images/3-bedroom-3-bedroom-bungalow-home-floorImage-afb5b68c.png",
+      "main": "https://raw.githubusercontent.com/adamsbarno/barnoplans/main/images/3-bedroom-3-bedroom-bungalow-home-mainImage-537359ce.png",
+      "exterior": "https://raw.githubusercontent.com/adamsbarno/barnoplans/main/images/3-bedroom-3-bedroom-bungalow-home-exteriorImage-93f22e01.png",
+      "floor": "https://raw.githubusercontent.com/adamsbarno/barnoplans/main/images/3-bedroom-3-bedroom-bungalow-home-floorImage-afb5b68c.png",
       "elevation": null
     },
     "pdf": "pdfs/3-bedroom-3-bedroom-bungalow-home-pdf-b513df8c.pdf",
@@ -29,11 +29,11 @@
     "floors": 1,
     "garage": 0,
     "price": 3999,
-    "image": "images/3-bedroom-3-bedroom-bungalow-home-design-mainImage-6fd0bbe2.png",
+    "image": "https://raw.githubusercontent.com/adamsbarno/barnoplans/main/images/3-bedroom-3-bedroom-bungalow-home-design-mainImage-6fd0bbe2.png",
     "images": {
-      "main": "images/3-bedroom-3-bedroom-bungalow-home-design-mainImage-6fd0bbe2.png",
-      "exterior": "images/3-bedroom-3-bedroom-bungalow-home-design-exteriorImage-3bf1ae76.png",
-      "floor": "images/3-bedroom-3-bedroom-bungalow-home-design-floorImage-6ebdbb6d.png",
+      "main": "https://raw.githubusercontent.com/adamsbarno/barnoplans/main/images/3-bedroom-3-bedroom-bungalow-home-design-mainImage-6fd0bbe2.png",
+      "exterior": "https://raw.githubusercontent.com/adamsbarno/barnoplans/main/images/3-bedroom-3-bedroom-bungalow-home-design-exteriorImage-3bf1ae76.png",
+      "floor": "https://raw.githubusercontent.com/adamsbarno/barnoplans/main/images/3-bedroom-3-bedroom-bungalow-home-design-floorImage-6ebdbb6d.png",
       "elevation": null
     },
     "pdf": "pdfs/3-bedroom-3-bedroom-bungalow-home-design-pdf-b601688b.pdf",
@@ -49,11 +49,11 @@
     "floors": 1,
     "garage": 0,
     "price": 3500,
-    "image": "images/3-bedroom-3-bedroom-bungalow-spacious-home-mainImage-d3873152.png",
+    "image": "https://raw.githubusercontent.com/adamsbarno/barnoplans/main/images/3-bedroom-3-bedroom-bungalow-spacious-home-mainImage-d3873152.png",
     "images": {
-      "main": "images/3-bedroom-3-bedroom-bungalow-spacious-home-mainImage-d3873152.png",
-      "exterior": "images/3-bedroom-3-bedroom-bungalow-spacious-home-exteriorImage-fc40f44c.png",
-      "floor": "images/3-bedroom-3-bedroom-bungalow-spacious-home-floorImage-dee8e5ab.png",
+      "main": "https://raw.githubusercontent.com/adamsbarno/barnoplans/main/images/3-bedroom-3-bedroom-bungalow-spacious-home-mainImage-d3873152.png",
+      "exterior": "https://raw.githubusercontent.com/adamsbarno/barnoplans/main/images/3-bedroom-3-bedroom-bungalow-spacious-home-exteriorImage-fc40f44c.png",
+      "floor": "https://raw.githubusercontent.com/adamsbarno/barnoplans/main/images/3-bedroom-3-bedroom-bungalow-spacious-home-floorImage-dee8e5ab.png",
       "elevation": null
     },
     "pdf": "pdfs/3-bedroom-3-bedroom-bungalow-spacious-home-pdf-d3ec0109.pdf",
